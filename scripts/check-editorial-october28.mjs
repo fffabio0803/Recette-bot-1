@@ -61,7 +61,7 @@ assert.ok(home.includes('D’autres idées à cuisiner'));
 assert.ok(!/Recette du jour|Dernières recettes|recettes les plus récemment ajoutées|Dernière recette ajoutée/.test(home));
 assert.ok(home.includes('Dernière mise à jour du catalogue'));
 assert.ok(home.includes('id="latest-list"'), 'conserver le branchement du contenu progressif');
-assert.ok(sitemap.includes('<loc>https://latablemijote.fr/</loc><lastmod>2026-10-28</lastmod>'));
+assert.ok(sitemap.includes('<loc>https://latablemijote.fr/</loc><lastmod>2026-12-01</lastmod>'));
 console.log('Corrections éditoriales octobre : étapes, FAQ, ingrédients, dates et accueil cohérents.');
 
 const caesar = pages[slugs[3]];

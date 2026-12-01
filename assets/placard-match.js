@@ -45,5 +45,13 @@
       // At equal coverage, prefer a complete recipe to a short, unquantified idea.
       .sort((a,b)=>b.found.length-a.found.length || Number(Boolean(b.r.url))-Number(Boolean(a.r.url)) || a.missing.length-b.missing.length || a.r.title.localeCompare(b.r.title,'fr'));
   }
-  root.LTMPlacard={norm,canonical,matches,rank};
+  function ingredientGroup(item, url) {
+    const crepeFlavour = url?.endsWith('/pate-a-crepes-recette-de-base.html') && /rhum|vanille|zeste de citron/i.test(item);
+    if (crepeFlavour || /facultati[fv]/i.test(item)) return 'Facultatif';
+    // Only explicit taste/adjustment instructions are optional. Salt in dough or
+    // gravlax and named spices remain ingredients, never assumed in the pantry.
+    if (/selon besoin|si nécessaire|à ajuster|pour ajuster|selon le goût/i.test(item)) return 'Selon besoin';
+    return 'Indispensable';
+  }
+  root.LTMPlacard={norm,canonical,matches,rank,ingredientGroup};
 })(globalThis);

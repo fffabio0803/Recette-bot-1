@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+await import('../assets/placard-match.js');
+const read=f=>fs.readFileSync(f,'utf8');
+const catalogue=JSON.parse(read('recettes.json')).recettes;
+const tools=read('outils.html');
+const source=[...tools.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('function placard(recipes)'));
+const pantry=JSON.parse(source.slice(source.lastIndexOf('})([')+3).replace(/\);\s*$/,''));
+for(const slug of ['riz-cremeux-champignons','sables-orange-chocolat-noir']){
+ const r=catalogue.find(r=>r.slug===slug); assert.ok(r);
+ const html=read(r.url), schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(schema.name,r.title);assert.equal(schema.recipeYield,r.yield_label);
+ assert.equal(schema.aggregateRating,undefined);assert.equal(schema.nutrition,undefined);
+ assert.ok(html.includes('sans essai culinaire documenté'));assert.ok(html.includes('illustration générée'));
+ const ingredients=[...html.match(/<h2 id="ingredients">Ingrédients<\/h2><ul>(.*?)<\/ul>/s)[1].matchAll(/<li>(.*?)<\/li>/gs)].map(m=>m[1]);
+ const steps=[...html.matchAll(/<li id="etape-\d+">(.*?)<\/li>/gs)].map(m=>m[1]);
+ assert.deepEqual(schema.recipeIngredient,ingredients);assert.deepEqual(schema.recipeInstructions.map(s=>s.text),steps);
+ assert.deepEqual(pantry.find(p=>p.url==='/'+r.url).ingredients,ingredients);
+ for(const f of ['index.html','toutes-les-recettes.html','sitemap.xml'])assert.ok(read(f).includes(r.url));
+ const image='assets/images/recipes/'+slug+'.jpg';assert.ok(fs.statSync(image).size<400000);
+ assert.ok(html.includes('srcset='));assert.ok(read('supabase/migrations/20261201_december_recipe_targets.sql').includes(slug));
+}
+const {ingredientGroup,rank}=globalThis.LTMPlacard;
+assert.equal(ingredientGroup('Poivre noir, selon le goût'),'Selon besoin');
+assert.equal(ingredientGroup('Sel et poivre, selon le goût'),'Selon besoin');
+assert.equal(ingredientGroup('80 g gros sel de Guérande'),'Indispensable');
+assert.equal(ingredientGroup('6 g de sel fin'),'Indispensable');
+assert.equal(ingredientGroup('8 g de cannelle moulue'),'Indispensable');
+assert.equal(ingredientGroup('Persil pour servir (facultatif)'),'Facultatif');
+const pasta=rank(pantry,['pâtes','crème'])[0];
+assert.ok(pasta.r.url.endsWith('/pates-creme-parmesan.html'));
+assert.equal(pasta.missing.filter(i=>ingredientGroup(i,pasta.r.url)==='Indispensable').length,1);
+assert.equal(pantry.filter(p=>p.title==='Riz crémeux aux champignons').length,1);
+assert.ok(rank(pantry,['riz','champignons'])[0].r.url.endsWith('/riz-cremeux-champignons.html'));
+console.log('Décembre : deux recettes intégrées, photos, liens, assaisonnement et recherches contrôlés.');

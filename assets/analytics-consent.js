@@ -6,16 +6,35 @@
   var DISABLE_KEY = 'ga-disable-' + MEASUREMENT_ID;
   window[DISABLE_KEY] = true;
 
-  // Only allow fixed event names and non-personal counts. Never queue before consent.
+  var AFFILIATE_ASINS = ['B00F2GU4YE', 'B06XFLT6YN', 'B00F2GUAT8', 'B0DFM1JHJS', 'B0021BH3SS'];
+  // Only published affiliate source pages: never derive telemetry from arbitrary paths/text.
+  var AFFILIATE_RECIPES = ['quiche-lorraine-recette-authentique', 'cookies-moelleux-chocolat', 'banana-bread-quatre-epices'];
+
+  // Only allow fixed event names and non-personal values. Never queue before consent.
   window.ltmTrack = function (name, values) {
     if (window[DISABLE_KEY] !== false) return;
     var allowed = {
       placard_search: ['ingredient_count', 'result_count'],
       placard_recipe_open: ['recipe_slug'],
-      recipe_review_saved: ['recipe_slug']
+      recipe_review_saved: ['recipe_slug'],
+      affiliate_click: ['asin', 'source_page', 'source_slug', 'placement']
     };
     if (!Object.prototype.hasOwnProperty.call(allowed, name)) return;
     var clean = { transport_type: 'beacon' };
+    if (name === 'affiliate_click') {
+      values = values || {};
+      if (AFFILIATE_ASINS.indexOf(values.asin) === -1) return;
+      var validSource = (values.source_page === 'shop' && values.source_slug === 'materiel') ||
+        (values.source_page === 'recipe' && AFFILIATE_RECIPES.indexOf(values.source_slug) !== -1) ||
+        (values.source_page === 'other' && values.source_slug === 'other');
+      if (!validSource) return;
+      clean.asin = values.asin;
+      clean.source_page = values.source_page;
+      clean.source_slug = values.source_slug;
+      if (['equipment_card', 'recipe_inline', 'other'].indexOf(values.placement) !== -1) clean.placement = values.placement;
+      window.gtag('event', name, clean);
+      return;
+    }
     allowed[name].forEach(function (key) {
       var value = (values || {})[key];
       if (key === 'recipe_slug' && typeof value === 'string' && /^[a-z0-9-]{1,120}$/.test(value)) clean[key] = value;
@@ -25,10 +44,42 @@
   };
 
   window.addEventListener('click', function (event) {
-    var link = event.target.closest && event.target.closest('a.pantry-recipe-link');
+    var link = event.target && event.target.closest && event.target.closest('a.pantry-recipe-link');
     if (!link) return;
     var match = link.pathname.match(/^\/recettes\/([a-z0-9-]+)\.html$/);
     if (match) window.ltmTrack('placard_recipe_open', { recipe_slug: match[1] });
+  });
+
+  window.addEventListener('click', function (event) {
+    if (window[DISABLE_KEY] !== false || event.defaultPrevented) return;
+    var link = event.target && event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    try {
+      var url = new URL(link.href);
+      if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+          (url.hostname !== 'www.amazon.fr' && url.hostname !== 'amazon.fr')) return;
+      var match = url.pathname.match(/^\/dp\/([A-Z0-9]{10})(?:\/ref=nosim)?\/?$/);
+      if (!match || AFFILIATE_ASINS.indexOf(match[1]) === -1 ||
+          url.searchParams.getAll('tag').length !== 1 || url.searchParams.get('tag') !== 'latablemijote-21') return;
+      var path = window.location.pathname;
+      var recipe = path.match(/^\/recettes\/([a-z0-9-]+)\.html$/);
+      var sourcePage = 'other';
+      var sourceSlug = 'other';
+      if (path === '/materiel.html') {
+        sourcePage = 'shop';
+        sourceSlug = 'materiel';
+      } else if (recipe && AFFILIATE_RECIPES.indexOf(recipe[1]) !== -1) {
+        sourcePage = 'recipe';
+        sourceSlug = recipe[1];
+      }
+      window.ltmTrack('affiliate_click', {
+        asin: match[1], source_page: sourcePage, source_slug: sourceSlug,
+        placement: link.closest('.equipment-inline') ? 'recipe_inline' :
+          link.closest('.equipment-card') ? 'equipment_card' : 'other'
+      });
+    } catch (error) {
+      // Invalid links or unavailable analytics must never interrupt navigation.
+    }
   });
 
   window.dataLayer = window.dataLayer || [];

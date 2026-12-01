@@ -57,7 +57,7 @@ const guideGraph = JSON.parse(migaineGuide.match(/<script type="application\/ld\
 const article = guideGraph.find(node => node['@type'] === 'Article');
 assert.equal(article.dateModified, '2026-10-28');
 assert.equal(article.headline, plain(migaineGuide.match(/<h1>(.*?)<\/h1>/)[1]));
-assert.ok(read('sitemap.xml').includes('<loc>https://latablemijote.fr/guides/migaine-pour-quiche-proportions.html</loc><lastmod>2026-10-28</lastmod>'));
+assert.ok(read('sitemap.xml').includes('<loc>https://latablemijote.fr/guides/migaine-pour-quiche-proportions.html</loc><lastmod>2026-11-13</lastmod>'));
 const guideFAQ = guideGraph.find(node => node['@type'] === 'FAQPage').mainEntity;
 const visibleFAQ = [...migaineGuide.match(/<section class="faq">([\s\S]*?)<\/section>/)[1].matchAll(/<div><h3>(.*?)<\/h3><p>(.*?)<\/p><\/div>/g)];
 assert.equal(visibleFAQ.length, 4);
