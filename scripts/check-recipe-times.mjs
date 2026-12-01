@@ -5,6 +5,26 @@ const require = createRequire(import.meta.url);
 const timing = require('../assets/recipe-time.js');
 const recipes = JSON.parse(fs.readFileSync('recettes.json', 'utf8')).recettes;
 const listing = fs.readFileSync('toutes-les-recettes.html', 'utf8');
+const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+for (const [slug, cookTime] of [['cookies-moelleux-chocolat', 'PT8M'], ['banana-bread-quatre-epices', 'PT35M']]) {
+  const entry = recipes.find(r => r.slug === slug);
+  const html = fs.readFileSync(entry.url, 'utf8');
+  const recipe = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const bar = html.match(/<div class="recipe-bar">[\s\S]*?<\/div>/)[0];
+  const card = [...listing.matchAll(/<article class="recipe-card">[\s\S]*?<\/article>/g)].find(m => m[0].includes('href="' + entry.url + '"'))[0];
+  assert.equal(entry.prep_time, '15 min', slug + ': préparation renseignée');
+  assert.equal(recipe.prepTime, 'PT15M', slug + ': préparation structurée');
+  assert.ok(bar.includes('Préparation : <strong>15 min</strong>'), slug + ': préparation visible');
+  assert.ok(card.includes('Préparation : 15 min'), slug + ': préparation carte statique');
+  assert.ok(!/estimat/i.test(bar), slug + ': libellé simple');
+  assert.equal(recipe.cookTime, cookTime, slug + ': cuisson observée conservée');
+  assert.equal(entry.total_time, undefined, slug + ': total catalogue inconnu');
+  assert.equal(recipe.totalTime, undefined, slug + ': total structuré inconnu');
+  assert.equal(entry.time_uncertain, true, slug + ': attente inconnue conservée');
+  assert.equal(timing.isQuickRecipe(entry), false, slug + ': pas de raccourci sans refroidissement');
+  assert.equal(recipe.dateModified, entry.date_reviewed, slug + ': dates cohérentes');
+  assert.ok(sitemap.includes('<loc>https://latablemijote.fr/' + entry.url + '</loc><lastmod>' + entry.date_reviewed + '</lastmod>'), slug + ': sitemap synchronisé');
+}
 let audited = 0;
 for (const r of recipes) {
   assert.ok(!/frigo|repos|congelateur/.test(r.cook_time), r.slug + ': attente présentée comme cuisson');
