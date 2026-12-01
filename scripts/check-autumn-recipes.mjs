@@ -41,7 +41,8 @@ for (const slug of slugs) {
     assert.ok(html.includes('Illustration générée'));
   }
   assert.ok(read('sitemap.xml').includes('https://latablemijote.fr/' + r.url));
-  for (const file of ['index.html', 'toutes-les-recettes.html']) {
+  // Seasonal shortcuts were removed from home; the complete catalogue keeps these links.
+  for (const file of ['toutes-les-recettes.html']) {
     const page = read(file);
     assert.ok(page.includes(`"${slug}":"${image}"`), file + ': image spécifique');
     assert.ok(page.includes('href="' + r.url + '"'), file + ': lien accessible sans JavaScript');

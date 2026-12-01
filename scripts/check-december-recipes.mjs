@@ -16,7 +16,7 @@ for(const slug of ['riz-cremeux-champignons','sables-orange-chocolat-noir']){
  const steps=[...html.matchAll(/<li id="etape-\d+">(.*?)<\/li>/gs)].map(m=>m[1]);
  assert.deepEqual(schema.recipeIngredient,ingredients);assert.deepEqual(schema.recipeInstructions.map(s=>s.text),steps);
  assert.deepEqual(pantry.find(p=>p.url==='/'+r.url).ingredients,ingredients);
- for(const f of ['index.html','toutes-les-recettes.html','sitemap.xml'])assert.ok(read(f).includes(r.url));
+ for(const f of ['toutes-les-recettes.html','sitemap.xml'])assert.ok(read(f).includes(r.url));
  const image='assets/images/recipes/'+slug+'.jpg';assert.ok(fs.statSync(image).size<400000);
  assert.ok(html.includes('srcset='));assert.ok(read('supabase/migrations/20261201_december_recipe_targets.sql').includes(slug));
 }

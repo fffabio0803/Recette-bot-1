@@ -484,7 +484,7 @@
     .category-scroller {
       display: grid;
       grid-auto-flow: column;
-      grid-auto-columns: minmax(126px, 1fr);
+      grid-auto-columns: minmax(150px, 1fr);
       gap: 12px;
       overflow-x: auto;
       padding: 4px 2px 16px;
@@ -520,13 +520,31 @@
     }
 
     .category-name {
-      display: block;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 2.8em;
       font-size: 13px;
       font-weight: 600;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      line-height: 1.4;
+      white-space: normal;
+      overflow-wrap: normal;
+      text-align: center;
     }
+
+    .category-thumbnail {
+      display: block;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      background: var(--surface-soft);
+    }
+
+    .category-thumbnail svg { width: 100%; height: 100%; padding: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .category-button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
     .category-count {
       display: block;
@@ -1083,7 +1101,7 @@
       }
 
       .category-scroller {
-        grid-auto-columns: 116px;
+        grid-auto-columns: 150px;
       }
 
       .section {
@@ -1222,10 +1240,10 @@
         <img
           class="hero-photo"
           id="hero-photo"
-          src="/assets/images/recipes/roules-cannelle-essai-2026-10-16.jpg"
-          alt="Photo des roulés maison à la cannelle ; arrière-plan retouché"
+          src="/assets/images/recipes/riz-cremeux-champignons.jpg"
+          alt="Illustration : riz crémeux aux champignons"
           fetchpriority="high"
-         width="1086" height="1448" srcset="/assets/images/responsive/roules-cannelle-essai-2026-10-16-320.webp 320w, /assets/images/responsive/roules-cannelle-essai-2026-10-16-640.webp 640w, /assets/images/responsive/roules-cannelle-essai-2026-10-16-960.webp 960w, /assets/images/responsive/roules-cannelle-essai-2026-10-16-1086.webp 1086w" sizes="(max-width: 700px) calc(100vw - 40px), 700px">
+         width="1200" height="800" srcset="/assets/images/responsive/riz-cremeux-champignons-320.webp 320w, /assets/images/responsive/riz-cremeux-champignons-640.webp 640w, /assets/images/responsive/riz-cremeux-champignons-960.webp 960w, /assets/images/responsive/riz-cremeux-champignons-1200.webp 1200w" sizes="(max-width: 700px) calc(100vw - 40px), 700px">
 
         <div class="hero-badge">
           À la une
@@ -1244,18 +1262,23 @@
 
       <div class="hero-content" id="hero-content">
         <p class="eyebrow">
-          Petit-déjeuner
+          Riz
         </p>
 
         <h1 class="hero-title" id="hero-title">
-          <a href="/recettes/roules-cannelle-moelleux.html">Roulés à la cannelle moelleux, glaçage léger</a>
+          <a href="/recettes/riz-cremeux-champignons.html">Riz crémeux aux champignons</a>
         </h1>
 
         <p class="hero-description">
-          Neuf roulés à la cannelle : pâte levée, garniture au beurre et glaçage léger. Prévoyez les deux levées avant de commencer.
+          Un riz fondant au parmesan, des champignons bien dorés et une touche de citron. Bouillon ajouté progressivement et repères pour une texture souple.
         </p>
 
-        <a class="primary-button" href="/recettes/roules-cannelle-moelleux.html">Voir la recette →</a>
+        <div class="recipe-meta">
+          <span class="meta-item">15 min de préparation</span>
+          <span class="meta-item">30 min de cuisson + repos 2 min</span>
+          <span class="meta-item">4 portions</span>
+        </div>
+        <a class="primary-button" href="/recettes/riz-cremeux-champignons.html">Voir la recette →</a>
       </div>
     </section>
 
@@ -1265,44 +1288,10 @@
       aria-label="Catégories de recettes"
     >
       <div class="category-scroller" id="category-scroller">
-        <a class="category-button is-active" href="/toutes-les-recettes.html"><span class="category-name">Toutes les recettes</span><span class="category-count">Voir la sélection</span></a>
+        <a class="category-button is-active" href="/toutes-les-recettes.html"><span class="category-thumbnail" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="category-name">Toutes les recettes</span><span class="category-count">Voir la sélection</span></a>
       </div>
     </section>
 
-    <section class="category-shortcuts" aria-labelledby="nouvelles-novembre-title"><p class="category-shortcuts-title" id="nouvelles-novembre-title">Deux nouvelles idées pour décembre</p><div class="category-shortcuts-links"><a href="recettes/riz-cremeux-champignons.html">Riz crémeux aux champignons</a><a href="recettes/sables-orange-chocolat-noir.html">Sablés à l’orange et au chocolat noir</a></div></section>
-    <section class="category-shortcuts" aria-labelledby="automne-title" id="recettes-automne"><p class="category-shortcuts-title" id="automne-title">Pour les soirées d’hiver et les fêtes</p><div class="category-shortcuts-links"><a href="recettes/boeuf-bourguignon-recette-traditionnelle.html">Bœuf bourguignon fondant</a><a href="recettes/veloute-potimarron-chataignes.html">Velouté de potimarron aux châtaignes</a><a href="recettes/gratin-poireaux-pommes-de-terre.html">Gratin de poireaux et pommes de terre</a><a href="recettes/pommes-four-cannelle-noisettes.html">Pommes au four à la cannelle et aux noisettes</a></div><details><summary>Encore quelques idées de saison</summary><div class="category-shortcuts-links"><a href="recettes/crumble-poires-cannelle-noisettes.html">Crumble de poires à la cannelle et aux noisettes</a><a href="recettes/lentilles-potiron-roti-moutarde.html">Lentilles vertes au potiron rôti et à la moutarde</a><a href="recettes/tagliatelles-champignons-marrons.html">Tagliatelles aux champignons et aux marrons</a><a href="recettes/roules-cannelle-moelleux.html">Roulés à la cannelle moelleux, glaçage léger</a><a href="recettes/poulet-epices-douces-legumes-automne.html">Poulet aux épices douces et légumes d’automne</a><a href="recettes/carottes-roties-cannelle-miel.html">Carottes rôties à la cannelle et au miel</a><a href="recettes/pates-creme-parmesan.html">Pâtes à la crème et au parmesan</a><a href="recettes/pois-chiches-epinards-curry.html">Pois chiches aux épinards et au curry</a><a href="recettes/soupe-carottes-lentilles-corail.html">Soupe de carottes aux lentilles corail</a><a href="recettes/gateau-yaourt-poires.html">Gâteau au yaourt et aux poires</a></div></details></section>
-<details class="category-shortcuts" aria-label="Explorer les univers de recettes">
-      <summary class="category-shortcuts-title">Explorer par univers</summary>
-      <div class="category-shortcuts-links">
-        <a href="toutes-les-recettes.html#desserts">Desserts et pâtisserie</a>
-        <a href="toutes-les-recettes.html#plats-sales">Plats salés</a>
-        <a href="toutes-les-recettes.html#poisson">Poisson et fruits de mer</a>
-        <a href="guides.html" class="category-feature-card"><span>Guides pratiques</span></a>
-        <a href="toutes-les-recettes.html#salades">Salades et recettes légères</a>
-        <a href="outils.html#placard" class="category-feature-card"><span>Mon placard : idées de repas</span></a>
-      </div>
-    </details>
-
-    <details class="category-shortcuts" aria-labelledby="guides-populaires-title">
-      <summary class="category-shortcuts-title" id="guides-populaires-title">Les guides pour réussir les bases</summary>
-      <div class="category-shortcuts-links">
-        <a href="guides/migaine-pour-quiche-proportions.html">Migaine pour quiche : recette et proportions</a>
-        <a href="guides/pate-brisee-maison-pour-quiche.html">Pâte brisée maison pour quiche</a>
-        <a href="guides/sirop-baba-au-rhum-dosage.html">Sirop pour baba au rhum : dosage et imbibage</a>
-      </div>
-    </details>
-
-    <section class="kitchen-reports" id="retours-cuisine" aria-labelledby="retours-title">
-      <h2 id="retours-title">Vos retours de cuisine</h2>
-      <p class="kitchen-reports-intro">Des réalisations partagées, avec le matériel, les ajustements et le résultat observé. Chaque retour décrit un essai, pas une validation de toutes les variantes.</p>
-      <div class="kitchen-reports-grid">
-        <article class="kitchen-report-card"><p class="kitchen-report-meta">Essai du 13 novembre 2026 · photos du résultat</p><h3>Cookies au chocolat</h3><p>Beurre doux, chocolat blanc et four tournant à 180 °C : 8 minutes observées pour cette réalisation. Les bords colorent avant le dessus ; la taille des cookies compte.</p><a href="/recettes/cookies-moelleux-chocolat.html">Voir les cookies et les repères de cuisson →</a></article>
-        <article class="kitchen-report-card"><p class="kitchen-report-meta">Camille · 10 octobre 2026 · sans photo</p><h3>Quiche lorraine</h3><p>Moule en acier de 28 cm, cuisson garnie de 38 minutes à 170 °C : dessous croustillant et garniture crémeuse dans cet essai.</p><a href="/recettes/quiche-lorraine-recette-authentique.html#retour-camille">Lire le retour de cuisine<span class="sr-only"> : Quiche lorraine</span> →</a></article>
-        <article class="kitchen-report-card"><p class="kitchen-report-meta">Camille · 11 octobre 2026 · sans photo</p><h3>Bœuf bourguignon</h3><p>Cocotte de 5,5 L, température abaissée en cours de cuisson et sauce réduite 15 minutes après retrait de la viande.</p><a href="/recettes/boeuf-bourguignon-recette-traditionnelle.html#retour-camille">Lire le retour de cuisine<span class="sr-only"> : Bœuf bourguignon</span> →</a></article>
-        <article class="kitchen-report-card"><p class="kitchen-report-meta">Essai du 16 octobre 2026 · photo du résultat</p><h3>Roulés à la cannelle</h3><p>Des roulés décrits comme moelleux. La réalisation en 16 pièces et chaleur tournante est distinguée de la fiche de base en 9 pièces.</p><a href="/recettes/roules-cannelle-moelleux.html#essai-cuisine">Lire le retour de cuisine<span class="sr-only"> : Roulés à la cannelle</span> →</a></article>
-        <article class="kitchen-report-card"><p class="kitchen-report-meta">Retour accompagné de photos</p><h3>Banana bread aux quatre-épices</h3><p>Résultat décrit comme moelleux après 35 minutes à 180 °C en chaleur tournante. Dimensions du moule et poids de levure encore à préciser.</p><a href="/recettes/banana-bread-quatre-epices.html#retour-cuisine">Lire le retour de cuisine<span class="sr-only"> : Banana bread aux quatre-épices</span> →</a></article>
-      </div>
-    </section>
 
     <section class="section" id="decouvrir">
       <div class="section-header">
@@ -1396,7 +1385,7 @@
         </span>
 
         <span id="site-update">
-          Recettes, guides et outils pratiques
+          Dernière mise à jour du catalogue : 1 décembre 2026
         </span>
       </div>
     </div>
@@ -1441,6 +1430,7 @@
     </div>
   </div>
 
+  <script src="/assets/home-feature.js?v=20261201"></script>
   <script>
     "use strict";
 
@@ -1631,6 +1621,7 @@
     };
 
     let allRecipes = [];
+    let selectedHero = null;
     let currentCategory = "Toutes";
 
     const heroContent =
@@ -1724,10 +1715,25 @@
       heroVisual.classList.toggle("has-photo", Boolean(image));
 
       if (image) {
+        // LTMImages has no observer. Clear stale responsive sources on every selection.
+        heroPhoto.removeAttribute("srcset");
+        heroPhoto.removeAttribute("sizes");
+        heroPhoto.removeAttribute("width");
+        heroPhoto.removeAttribute("height");
+        if (window.LTMImages) {
+          window.LTMImages.apply(heroPhoto, '/' + image.replace(/^\//, ''), '(max-width: 700px) calc(100vw - 40px), 700px');
+          const dimensions = window.LTMImages.attrs(image).match(/width="(\d+)" height="(\d+)"/);
+          if (dimensions) {
+            heroPhoto.width = Number(dimensions[1]);
+            heroPhoto.height = Number(dimensions[2]);
+          }
+        }
         heroPhoto.src = image;
-        heroPhoto.alt = (recipe.slug === "banana-bread-quatre-epices" ? "Photo de réalisation" : ["roules-cannelle-moelleux","cookies-moelleux-chocolat"].includes(recipe.slug) ? "Photo, fond retouché : " : "Illustration : ") + (recipe.title || "la recette à la une");
+        heroPhoto.alt = (["banana-bread-quatre-epices", "quiche-lorraine-recette-authentique"].includes(recipe.slug) ? "Photo de réalisation : " : ["roules-cannelle-moelleux","cookies-moelleux-chocolat"].includes(recipe.slug) ? "Photo, fond retouché : " : "Illustration : ") + (recipe.title || "la recette à la une");
       } else {
         heroPhoto.removeAttribute("src");
+        heroPhoto.removeAttribute("srcset");
+        heroPhoto.removeAttribute("sizes");
         heroPhoto.alt = "";
         heroVisual.style.background =
           "radial-gradient(circle at 24% 25%, rgba(255,255,255,.85) 0, rgba(255,255,255,0) 31%)," +
@@ -1754,7 +1760,7 @@
         <p class="hero-description">
           ${escapeHtml(
             recipe.meta_description ||
-            "Découvrez la dernière recette publiée sur La Table Mijote."
+            "Découvrez la recette à la une sur La Table Mijote."
           )}
         </p>
 
@@ -1799,6 +1805,16 @@
       `;
     }
 
+    function categoryThumbnail(recipe) {
+      const gridIcon = '<span class="category-thumbnail" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>';
+      if (!recipe || !window.LTMImages) return gridIcon;
+      // Use the existing manifest's 320px variant, never the full JPEG for a tiny tile.
+      const attrs = window.LTMImages.attrs(getRecipeImage(recipe), '72px');
+      const srcset = attrs.match(/srcset="([^"]+)"/);
+      const small = srcset && srcset[1].split(',').map(value => value.trim()).find(value => / 320w$/.test(value));
+      return small ? '<img class="category-thumbnail" src="' + escapeHtml(small.replace(/ 320w$/, '')) + '" width="72" height="72" alt="" loading="lazy" decoding="async">' : gridIcon;
+    }
+
     function renderCategories(recipes) {
       const counts = {};
 
@@ -1823,7 +1839,9 @@
           }"
           type="button"
           data-category="Toutes"
+          aria-pressed="${currentCategory === 'Toutes'}"
         >
+          ${categoryThumbnail(null)}
           <span class="category-name">Toutes</span>
           <span class="category-count">
             ${recipes.length} recette${recipes.length > 1 ? "s" : ""}
@@ -1833,8 +1851,7 @@
 
       const categoryButtons = categories
         .map(([category, count]) => {
-          const config =
-            getCategoryConfig(category);
+          const representative = recipes.find(recipe => recipe.category === category);
 
           return `
             <button
@@ -1845,7 +1862,9 @@
               }"
               type="button"
               data-category="${escapeHtml(category)}"
+              aria-pressed="${currentCategory === category}"
             >
+              ${categoryThumbnail(representative)}
               <span class="category-name">
                 ${escapeHtml(category)}
               </span>
@@ -1870,6 +1889,7 @@
 
             renderCategories(allRecipes);
             renderRecipeSections();
+            categoryScroller.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
 
             document
               .getElementById("decouvrir")
@@ -2015,10 +2035,8 @@
       }
 
       /*
-       * La recette 0 est déjà utilisée dans le hero.
-       * Les recettes 1 à 4 sont utilisées dans À découvrir.
-       * Les recettes suivantes sont utilisées dans D’autres idées à cuisiner.
-       * Cela évite d’afficher la même recette plusieurs fois.
+       * Exclude the selected fortnight's hero, not the first catalogue entry.
+       * Keep the discovery and complementary selections distinct.
        */
 
       let featuredRecipes;
@@ -2027,8 +2045,10 @@
       if (currentCategory === "Toutes") {
         // Keep recent documented cooking visible, independently of catalogue order.
         const priority = ['cookies-moelleux-chocolat', 'banana-bread-quatre-epices', 'quiche-lorraine-recette-authentique', 'boeuf-bourguignon-recette-traditionnelle'];
-        featuredRecipes = priority.map(slug => filteredRecipes.find(r => r.slug === slug)).filter(Boolean);
-        const selected = new Set([allRecipes[0].slug, ...featuredRecipes.map(r => r.slug)]);
+        const candidates = filteredRecipes.filter(recipe => recipe.slug !== selectedHero?.slug);
+        featuredRecipes = priority.map(slug => candidates.find(r => r.slug === slug)).filter(Boolean);
+        featuredRecipes = [...featuredRecipes, ...candidates.filter(recipe => !featuredRecipes.includes(recipe))].slice(0, 4);
+        const selected = new Set([selectedHero?.slug, ...featuredRecipes.map(r => r.slug)]);
         latestRecipes = filteredRecipes.filter(r => !selected.has(r.slug)).sort((a,b) => b.date_iso.localeCompare(a.date_iso)).slice(0, 8);
       } else {
         featuredRecipes =
@@ -2169,16 +2189,19 @@
           );
         }
 
-        renderHero(allRecipes[0]);
+        selectedHero = window.LTMHomeFeature ? window.LTMHomeFeature.selectHero(allRecipes) : allRecipes.find(recipe => recipe.slug === 'riz-cremeux-champignons') || allRecipes[0];
+        renderHero(selectedHero);
         renderCategories(allRecipes);
         renderRecipeSections();
 
-        if (data.last_updated) {
+        // The legacy last_updated label can lag behind individual catalogue entries.
+        const catalogueDate = window.LTMHomeFeature && window.LTMHomeFeature.latestCatalogueDate(allRecipes);
+        if (catalogueDate) {
           document
             .getElementById("site-update")
             .textContent =
               "Dernière mise à jour du catalogue : " +
-              data.last_updated;
+              catalogueDate;
         }
       } catch (error) {
         showLoadError(error);

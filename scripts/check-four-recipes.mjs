@@ -29,7 +29,7 @@ for (let i=0;i<names.length;i++) {
  const image=schema.image.replace('https://latablemijote.fr/','');
  assert.ok(fs.statSync(image).size<400000);
  images.add(image);
- for(const file of ['index.html','toutes-les-recettes.html','sitemap.xml'])assert.ok(read(file).includes(r.url), file+': '+slug);
+ for(const file of ['toutes-les-recettes.html','sitemap.xml'])assert.ok(read(file).includes(r.url), file+': '+slug);
  assert.ok(migration.includes("('"+slug+"', true)"));
  const found=globalThis.LTMPlacard.rank(pantry,terms[i]);
  assert.equal(found[0].r.url,'/'+r.url,terms[i].join('+'));

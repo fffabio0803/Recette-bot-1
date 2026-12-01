@@ -31,19 +31,16 @@ for (const slug of slugs) {
   assert.equal(catalogue.find(r => r.slug === slug).date_reviewed, recipe.dateModified);
   assert.ok(sitemap.includes('<loc>https://latablemijote.fr/recettes/' + slug + '.html</loc><lastmod>' + revised + '</lastmod>'));
 }
-const home = read('index.html');
-const section = home.match(/<section class="kitchen-reports"[\s\S]*?<\/section>/)?.[0];
-assert.ok(section);
-assert.equal((section.match(/<article /g) || []).length, 5);
-assert.ok(section.includes('/recettes/cookies-moelleux-chocolat.html'));
+// Home no longer repeats the reports; preserve their source pages and catalogue access.
+const listing = read('toutes-les-recettes.html');
+assert.ok(listing.includes('href="recettes/cookies-moelleux-chocolat.html"'));
+assert.ok(read('recettes/cookies-moelleux-chocolat.html').includes('id="retour-cuisine"'));
 for (const target of ["/recettes/quiche-lorraine-recette-authentique.html#retour-camille","/recettes/boeuf-bourguignon-recette-traditionnelle.html#retour-camille","/recettes/roules-cannelle-moelleux.html#essai-cuisine","/recettes/banana-bread-quatre-epices.html#retour-cuisine"]) {
-  assert.ok(section.includes('href="' + target + '"'));
   assert.ok(read('a-propos.html').includes('href="' + target + '"'));
   const [file, id] = target.slice(1).split('#');
+  assert.ok(listing.includes('href="' + file + '"'), 'Recette accessible depuis le catalogue : ' + file);
   assert.ok(read(file).includes('id="' + id + '"'), 'Ancre du retour : ' + id);
 }
-assert.ok(section.includes('pas une validation de toutes les variantes'));
-assert.ok(section.includes('sans photo'));
 const quiche = read('recettes/' + slugs[0] + '.html');
 assert.ok(!quiche.includes('Fouettez énergiquement'));
 assert.ok(quiche.includes('sans chercher à la faire mousser'));
