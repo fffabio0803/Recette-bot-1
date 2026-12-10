@@ -26,7 +26,7 @@ for (const slug of slugs) {
       assert.equal(faq.mainEntity[i].acceptedAnswer.text, decode(m[2]));
     });
   }
-  const revised = slug === 'quiche-lorraine-recette-authentique' ? '2026-11-19' : '2026-10-28';
+  const revised = slug === 'boeuf-bourguignon-recette-traditionnelle' ? '2026-12-10' : slug === 'quiche-lorraine-recette-authentique' ? '2026-11-19' : '2026-10-28';
   assert.equal(recipe.dateModified, revised);
   assert.equal(catalogue.find(r => r.slug === slug).date_reviewed, recipe.dateModified);
   assert.ok(sitemap.includes('<loc>https://latablemijote.fr/recettes/' + slug + '.html</loc><lastmod>' + revised + '</lastmod>'));
