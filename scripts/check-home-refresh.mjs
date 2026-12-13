@@ -5,8 +5,8 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { selectHero, parisDayNumber, rotationSlugs, latestCatalogueDate } = require('../assets/home-feature.js');
 const recipes = JSON.parse(fs.readFileSync('recettes.json', 'utf8')).recettes;
-assert.equal(latestCatalogueDate(recipes), '10 décembre 2026');
-assert.equal(latestCatalogueDate([...recipes].reverse()), '10 décembre 2026');
+assert.equal(latestCatalogueDate(recipes), '13 décembre 2026');
+assert.equal(latestCatalogueDate([...recipes].reverse()), '13 décembre 2026');
 assert.equal(latestCatalogueDate([{date_iso: '2026-11-19', date_reviewed: '2026-12-01'}]), '1 décembre 2026');
 assert.equal(latestCatalogueDate([{date_iso: '2027-01-02', date_reviewed: '2026-12-01'}]), '2 janvier 2027');
 for (const input of [[], null, {}, [null, {}, {date_iso: '2026-02-30'}, {date_reviewed: 'bad'}]]) {

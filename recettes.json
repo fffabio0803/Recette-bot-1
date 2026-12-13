@@ -540,7 +540,49 @@
       "time_note": "Durée indicative, sans essai documenté. Prévoir environ 2 h : 25 min de travail actif, 15 min de cuisson et 1 h 20 de repos et refroidissement (30 min au frais, 20 min après cuisson, environ 30 min de prise du chocolat). Les 25 min incluent la découpe et le nappage. Préchauffer pendant la fin du repos ; une seule fournée est prévue. Une pièce chaude ou une seconde fournée allonge le total.",
       "total_time": "2 h",
       "time_uncertain": true
+    },
+    {
+      "slug": "paleron-boeuf-carottes-sans-vin",
+      "title": "Paleron de bœuf aux carottes en cocotte, sans vin",
+      "meta_description": "Un paleron de bœuf sans vin, braisé au four à 150 °C. Quand ajouter les carottes et comment vérifier que la viande est tendre à la fourchette.",
+      "category": "Viande",
+      "emoji": "Viande",
+      "prep_time": "20 min",
+      "cook_time": "3 h 15 min",
+      "rest_time": null,
+      "servings": 4,
+      "yield_label": "4 portions",
+      "date_iso": "2026-12-13",
+      "date_display": "13 décembre 2026",
+      "date_reviewed": "2026-12-13",
+      "url": "recettes/paleron-boeuf-carottes-sans-vin.html",
+      "editorial_status": "sélection éditoriale",
+      "topic": "hiver",
+      "time_note": "Comptez 15 min pour la coloration et la mise en cocotte, puis environ 3 h au four. Prévoyez une marge si les fibres résistent encore.",
+      "total_time": "3 h 35 min",
+      "time_uncertain": true
+    },
+    {
+      "slug": "chou-rouge-mijote-pommes",
+      "title": "Chou rouge mijoté aux pommes et au vinaigre de cidre",
+      "meta_description": "Du chou rouge fondant au vinaigre de cidre, avec des pommes ajoutées en fin de cuisson pour garder les morceaux entiers.",
+      "category": "Accompagnements",
+      "emoji": "Accompagnements",
+      "prep_time": "15 min",
+      "cook_time": "1 h 15 min",
+      "rest_time": null,
+      "servings": 4,
+      "yield_label": "4 portions",
+      "date_iso": "2026-12-13",
+      "date_display": "13 décembre 2026",
+      "date_reviewed": "2026-12-13",
+      "url": "recettes/chou-rouge-mijote-pommes.html",
+      "editorial_status": "sélection éditoriale",
+      "topic": "hiver",
+      "time_note": "Prévoyez 5 min pour l’oignon, 50 min pour le chou seul et 20 min avec les pommes. La finesse des lanières joue sur la durée.",
+      "total_time": "1 h 30 min",
+      "time_uncertain": true
     }
   ],
-  "last_updated": "19 novembre 2026"
+  "last_updated": "13 décembre 2026"
 }

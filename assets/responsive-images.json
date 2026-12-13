@@ -1,4 +1,58 @@
 {
+  "/assets/images/recipes/paleron-boeuf-carottes-sans-vin.jpg": {
+    "width": 1200,
+    "height": 800,
+    "originalBytes": 244251,
+    "variants": [
+      {
+        "src": "/assets/images/responsive/paleron-boeuf-carottes-sans-vin-320.webp",
+        "width": 320,
+        "bytes": 19222
+      },
+      {
+        "src": "/assets/images/responsive/paleron-boeuf-carottes-sans-vin-640.webp",
+        "width": 640,
+        "bytes": 70012
+      },
+      {
+        "src": "/assets/images/responsive/paleron-boeuf-carottes-sans-vin-960.webp",
+        "width": 960,
+        "bytes": 149284
+      },
+      {
+        "src": "/assets/images/responsive/paleron-boeuf-carottes-sans-vin-1200.webp",
+        "width": 1200,
+        "bytes": 218360
+      }
+    ]
+  },
+  "/assets/images/recipes/chou-rouge-mijote-pommes.jpg": {
+    "width": 1200,
+    "height": 800,
+    "originalBytes": 231377,
+    "variants": [
+      {
+        "src": "/assets/images/responsive/chou-rouge-mijote-pommes-320.webp",
+        "width": 320,
+        "bytes": 18546
+      },
+      {
+        "src": "/assets/images/responsive/chou-rouge-mijote-pommes-640.webp",
+        "width": 640,
+        "bytes": 65968
+      },
+      {
+        "src": "/assets/images/responsive/chou-rouge-mijote-pommes-960.webp",
+        "width": 960,
+        "bytes": 136312
+      },
+      {
+        "src": "/assets/images/responsive/chou-rouge-mijote-pommes-1200.webp",
+        "width": 1200,
+        "bytes": 199866
+      }
+    ]
+  },
   "/assets/images/recipes/roules-cannelle-essai-2026-10-16.jpg": {
     "width": 1086,
     "height": 1448,
