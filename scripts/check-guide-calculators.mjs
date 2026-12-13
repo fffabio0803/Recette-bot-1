@@ -55,9 +55,9 @@ for (const invalid of ['', '0', '-1', '31', '1.5', 'abc']) {
 s.change('nombre', '6'); assert.equal(s.text('eau'), '500 ml');
 const guideGraph = JSON.parse(migaineGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const article = guideGraph.find(node => node['@type'] === 'Article');
-assert.equal(article.dateModified, '2026-10-28');
+assert.equal(article.dateModified, '2026-12-13');
 assert.equal(article.headline, plain(migaineGuide.match(/<h1>(.*?)<\/h1>/)[1]));
-assert.ok(read('sitemap.xml').includes('<loc>https://latablemijote.fr/guides/migaine-pour-quiche-proportions.html</loc><lastmod>2026-11-13</lastmod>'));
+assert.ok(read('sitemap.xml').includes('<loc>https://latablemijote.fr/guides/migaine-pour-quiche-proportions.html</loc><lastmod>2026-12-13</lastmod>'));
 const guideFAQ = guideGraph.find(node => node['@type'] === 'FAQPage').mainEntity;
 const visibleFAQ = [...migaineGuide.match(/<section class="faq">([\s\S]*?)<\/section>/)[1].matchAll(/<div><h3>(.*?)<\/h3><p>(.*?)<\/p><\/div>/g)];
 assert.equal(visibleFAQ.length, 4);
